@@ -11,5 +11,6 @@ export { importConfig, loadIosConfig } from './ios/load';
 export { browse, HostPrompt } from './host/prompt';
 export * from './net/ipv6';
 export * from './grading/grader';
+export * from './activity/activity';
 export { ENGINE_VERSION } from './version';
 export { diagnose, type Diagnosis } from './tutor/tutor';
