@@ -1,4 +1,4 @@
-import { createProject as newDoc, validateProject } from '@netlab/engine';
+import { createProject as newDoc, validateProject } from '@tpacket/engine';
 import { create } from 'zustand';
 import { api, ApiError, type CloudProject } from './api';
 import { sim, useSim } from './sim/client';
@@ -130,15 +130,15 @@ export function downloadFile(name: string, data: BlobPart, type: string): void {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-export async function exportNetlab(id: string): Promise<void> {
+export async function exportTPacket(id: string): Promise<void> {
   const doc = (await sim.serialize(id)) as { name: string };
-  downloadFile(`${doc.name.replace(/[^\w.-]+/g, '_') || 'projet'}.netlab`, JSON.stringify(doc, null, 2), 'application/json');
+  downloadFile(`${doc.name.replace(/[^\w.-]+/g, '_') || 'projet'}.tpacket`, JSON.stringify(doc, null, 2), 'application/json');
 }
 
-export async function importNetlabFile(file: File): Promise<string> {
+export async function importTPacketFile(file: File): Promise<string> {
   if (file.size > 4 * 1024 * 1024) throw new Error('too large');
   const doc = validateProject(JSON.parse(await file.text()));
-  return createLocalProject(doc.name || file.name.replace(/\.netlab$/, ''), doc);
+  return createLocalProject(doc.name || file.name.replace(/\.(tpacket|netlab)$/, ''), doc);
 }
 
 export async function copySelectionToClipboard(project: string, selected: string[]): Promise<void> {

@@ -1,4 +1,4 @@
-import type { SimEvent } from '@netlab/engine';
+import type { SimEvent } from '@tpacket/engine';
 import { create } from 'zustand';
 import type { CliKind, CliResult, OpName, PduView, ProjectView, Request, WorkerMessage } from './protocol';
 
@@ -91,8 +91,11 @@ export const sim = {
   redo: (project: string) => call<null>({ method: 'redo', project }),
   serialize: (project: string) => call<unknown>({ method: 'serialize', project }),
   runningConfig: (project: string, device: string) => call<string>({ method: 'runningConfig', project, device }),
-  diagnose: (project: string, device: string, dst: string, locale: 'fr' | 'en') => call<import('@netlab/engine').Diagnosis>({ method: 'diagnose', project, device, dst, locale }),
-  grade: (project: string, rubric: unknown) => call<import('@netlab/engine').GradeReport>({ method: 'grade', project, rubric }),
+  diagnose: (project: string, device: string, dst: string, locale: 'fr' | 'en') => call<import('@tpacket/engine').Diagnosis>({ method: 'diagnose', project, device, dst, locale }),
+  grade: (project: string, rubric: unknown) => call<import('@tpacket/engine').GradeReport>({ method: 'grade', project, rubric }),
+  /** Local, stateless computation: bypasses the collaboration layer on purpose (nothing to broadcast). */
+  checkActivity: (project: string, activity: import('@tpacket/engine').Activity) =>
+    direct<import('@tpacket/engine').ActivityCheck>({ method: 'checkActivity', project, activity }),
   browse: (project: string, device: string, url: string) => call<{ status: number; body: string; secure: boolean } | { error: string }>({ method: 'browse', project, device, url }),
   cli: (project: string, session: string, device: string, kind: CliKind, action: 'open' | 'input', text?: string) =>
     call<CliResult>({ method: 'cli', project, session, device, kind, action, ...(text !== undefined ? { text } : {}) }),

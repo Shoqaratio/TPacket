@@ -1,4 +1,4 @@
-import type { CableType } from '@netlab/engine';
+import type { CableType } from '@tpacket/engine';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type { Me } from './api';
@@ -66,7 +66,7 @@ export const useUi = create<UiState>()(
       },
     }),
     {
-      name: 'netlab-ui',
+      name: 'netlab-ui', // ancien nom conservé : le changer effacerait les préférences déjà enregistrées
       partialize: (s) => ({ locale: s.locale, theme: s.theme, showPorts: s.showPorts, showIps: s.showIps, snap: s.snap, minimap: s.minimap, bottomHeight: s.bottomHeight, tabs: s.tabs, active: s.active }),
     },
   ),

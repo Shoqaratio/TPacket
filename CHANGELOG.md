@@ -12,7 +12,7 @@
 ## 0.1.0 — 2026-11-25
 Première version : fondations, simulateur fondamental, début du simulateur avancé et du correcteur.
 
-### Moteur (`@netlab/engine`, ENGINE_VERSION 0.1.0)
+### Moteur (`@tpacket/engine`, ENGINE_VERSION 0.1.0)
 - Catalogue : routeurs 1841/1941/2621XM/2811/2911/générique, switchs 2960/3560/générique, hub, PC,
   portable, serveur, imprimante ; modules série et NM.
 - Couche 1 : câbles droit/croisé/console/fibre/série, MDI/MDI-X, auto-MDIX Gigabit, horloge DCE, vitesses.

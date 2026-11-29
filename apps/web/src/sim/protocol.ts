@@ -1,4 +1,4 @@
-import type { CableType, DeviceKind, HostConfig, LinkLight, Media, NoteDoc, ProjectDoc, ServicesDoc, SimEvent, WirelessDoc, ZoneDoc } from '@netlab/engine';
+import type { CableType, DeviceKind, HostConfig, LinkLight, Media, NoteDoc, ProjectDoc, ServicesDoc, SimEvent, WirelessDoc, ZoneDoc } from '@tpacket/engine';
 
 export interface PortView {
   name: string;
@@ -101,6 +101,8 @@ export type Request =
   | { method: 'browse'; project: string; device: string; url: string }
   | { method: 'diagnose'; project: string; device: string; dst: string; locale: 'fr' | 'en' }
   | { method: 'grade'; project: string; rubric: unknown }
+  /** Stateless: grades the solutions and the starting topology of an activity (`project` is only informative). */
+  | { method: 'checkActivity'; project: string; activity: unknown }
   | { method: 'cli'; project: string; session: string; device: string; kind: CliKind; action: 'open' | 'input' | 'help' | 'complete' | 'close'; text?: string }
   | { method: 'tick'; project: string; ms: number }
   | { method: 'simStep'; project: string }

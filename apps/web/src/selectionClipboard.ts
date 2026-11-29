@@ -1,6 +1,6 @@
-import { ModelError, validateProject, type ProjectDoc } from '@netlab/engine';
+import { ModelError, validateProject, type ProjectDoc } from '@tpacket/engine';
 
-const FORMAT = 'netlab-selection';
+const FORMAT = 'tpacket-selection';
 const VERSION = 1;
 const MAX_BYTES = 4 * 1024 * 1024;
 

@@ -1,6 +1,6 @@
 import * as Dialog from '@radix-ui/react-dialog';
 import * as Tabs from '@radix-ui/react-tabs';
-import { MODELS, MODULES, type HostConfig, type ServicesDoc, WIFI_RANGE } from '@netlab/engine';
+import { MODELS, MODULES, type HostConfig, type ServicesDoc, WIFI_RANGE } from '@tpacket/engine';
 import { Power, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useT } from '../i18n';

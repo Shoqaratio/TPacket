@@ -8,9 +8,9 @@
     "apps/web"
   ],
   "scripts": {
-    "build": "npm run build -w @netlab/engine && npm run build -w @netlab/web",
-    "test": "npm test -w @netlab/engine && npm test -w @netlab/web",
-    "typecheck": "npm run typecheck -w @netlab/engine && npm run typecheck -w @netlab/web",
-    "dev": "npm run dev -w @netlab/web"
+    "build": "npm run build -w @tpacket/engine && npm run build -w @tpacket/web",
+    "test": "npm test -w @tpacket/engine && npm test -w @tpacket/web",
+    "typecheck": "npm run typecheck -w @tpacket/engine && npm run typecheck -w @tpacket/web",
+    "dev": "npm run dev -w @tpacket/web"
   }
 }

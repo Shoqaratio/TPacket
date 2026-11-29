@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addDevice, createProject, validateProject } from '@netlab/engine';
+import { addDevice, createProject, validateProject } from '@tpacket/engine';
 import { decodeSelection, encodeSelection, selectionProject } from './selectionClipboard';
 
 describe('selection clipboard', () => {

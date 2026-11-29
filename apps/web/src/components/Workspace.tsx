@@ -1,9 +1,9 @@
-import { ENGINE_VERSION } from '@netlab/engine';
+import { ENGINE_VERSION } from '@tpacket/engine';
 import { ReactFlowProvider } from '@xyflow/react';
 import { X } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { useT } from '../i18n';
-import { closeProject, copySelectionToClipboard, exportNetlab, flush, openProject, pasteSelectionFromClipboard, saveAsCloudCopy, useSave } from '../projects';
+import { closeProject, copySelectionToClipboard, exportTPacket, flush, openProject, pasteSelectionFromClipboard, saveAsCloudCopy, useSave } from '../projects';
 import { sim, useSim } from '../sim/client';
 import { useUi } from '../store';
 import { BottomPanel } from './BottomPanel';
@@ -49,7 +49,7 @@ function useShortcuts(project: string) {
       }
       else if (mod && e.key.toLowerCase() === 'd' && devSel.length) void sim.op<string[]>(project, 'duplicate', devSel, 40, 40).then((ids) => ui.set({ selection: ids }));
       else if (mod && e.key.toLowerCase() === 'a') ui.set({ selection: [...(view?.devices.map((d) => d.id) ?? []), ...(view?.notes.map((n) => n.id) ?? [])] });
-      else if (mod && e.key.toLowerCase() === 's') void exportNetlab(project);
+      else if (mod && e.key.toLowerCase() === 's') void exportTPacket(project);
       else if ((e.key === 'Delete' || e.key === 'Backspace') && ui.selection.length) void sim.op(project, 'removeItems', ui.selection).then(() => ui.set({ selection: [] }));
       else if (e.key === 'Escape') ui.set({ tool: { kind: 'select' } });
       else return;

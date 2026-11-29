@@ -156,7 +156,7 @@ describe('DNS, HTTP, TFTP', () => {
     t.net.addLink('straight', { device: server.id, port: 'FastEthernet0' }, { device: sw, port: 'FastEthernet0/5' });
     setHost(t.net, server.id, '192.168.2.100', '255.255.255.0', '192.168.2.1');
     const svc = t.net.dev(server.id).doc.services!;
-    svc.dns = { enabled: true, records: [{ name: 'www.netlab.lan', ip: '192.168.2.100' }] };
+    svc.dns = { enabled: true, records: [{ name: 'www.tpacket.lan', ip: '192.168.2.100' }] };
     svc.http.pages['/index.html'] = '<h1>Intranet</h1>';
     t.net.setHostConfig(t.p0.id, { dns: '192.168.2.100' });
     t.net.converge();
@@ -165,12 +165,12 @@ describe('DNS, HTTP, TFTP', () => {
 
   it('nslookup, ping by name and the web browser use real DNS and TCP exchanges', () => {
     const { net, p0 } = withServer();
-    expect(pc(net, p0.id, 'nslookup www.netlab.lan')).toContain('Address:  192.168.2.100');
-    expect(pc(net, p0.id, 'nslookup nope.netlab.lan')).toContain('Non-existent domain');
-    expect(pc(net, p0.id, 'ping www.netlab.lan')).toContain('Reply from 192.168.2.100');
-    const page = browse(net, p0.id, 'http://www.netlab.lan');
+    expect(pc(net, p0.id, 'nslookup www.tpacket.lan')).toContain('Address:  192.168.2.100');
+    expect(pc(net, p0.id, 'nslookup nope.tpacket.lan')).toContain('Non-existent domain');
+    expect(pc(net, p0.id, 'ping www.tpacket.lan')).toContain('Reply from 192.168.2.100');
+    const page = browse(net, p0.id, 'http://www.tpacket.lan');
     expect(page).toEqual({ status: 200, body: '<h1>Intranet</h1>', secure: false });
-    expect(browse(net, p0.id, 'http://www.netlab.lan/missing.html')).toMatchObject({ status: 404 });
+    expect(browse(net, p0.id, 'http://www.tpacket.lan/missing.html')).toMatchObject({ status: 404 });
     expect(net.log.some((e) => e.proto === 'DNS') && net.log.some((e) => e.proto === 'HTTP')).toBe(true);
   });
 
@@ -264,9 +264,9 @@ describe('FTP, SMTP, POP3 and NTP', () => {
     expect(host.input('ftp 192.168.2.100 get welcome.txt')).toBe('Welcome to the FTP server');
     expect(host.input('ftp 192.168.2.100 put upload.txt sent over tcp')).toBe('File stored');
     expect(services.ftp.files['upload.txt']).toBe('sent over tcp');
-    expect(host.input('mail 192.168.2.100 send alice@example.test bob@example.test Lab Hello from NetLab')).toBe('Message accepted by SMTP server.');
+    expect(host.input('mail 192.168.2.100 send alice@example.test bob@example.test Lab Hello from TPacket')).toBe('Message accepted by SMTP server.');
     expect(host.input('mail 192.168.2.100 check bob@example.test')).toBe('1 alice@example.test Lab');
-    expect(host.input('mail 192.168.2.100 check bob@example.test 1')).toContain('Hello from NetLab');
+    expect(host.input('mail 192.168.2.100 check bob@example.test 1')).toContain('Hello from TPacket');
     expect(host.input('ntp 192.168.2.100')).toMatch(/^NTP time synchronized: \d+ ms \(simulation clock\)\.$/);
 
     const { Network, validateProject } = await import('../src');
@@ -420,12 +420,12 @@ describe('Wireless', () => {
     const lap = net.addDevice('Laptop', 200, 100);
     net.addLink('straight', { device: ap.id, port: 'Port 0' }, { device: sw.id, port: 'FastEthernet0/1' });
     net.addLink('straight', { device: pcd.id, port: 'FastEthernet0' }, { device: sw.id, port: 'FastEthernet0/2' });
-    net.dev(ap.id).doc.wireless = { ssid: 'NETLAB', security: 'wpa2', key: 'secret123' };
+    net.dev(ap.id).doc.wireless = { ssid: 'TPACKET', security: 'wpa2', key: 'secret123' };
     setHost(net, pcd.id, '192.168.0.1', '255.255.255.0');
-    net.setHostConfig(lap.id, { ip: '192.168.0.50', mask: '255.255.255.0', wifi: { ssid: 'NETLAB', key: 'wrongkey' } });
+    net.setHostConfig(lap.id, { ip: '192.168.0.50', mask: '255.255.255.0', wifi: { ssid: 'TPACKET', key: 'wrongkey' } });
     net.converge();
     expect(net.wirelessLinks()).toEqual([]);
-    net.setHostConfig(lap.id, { wifi: { ssid: 'NETLAB', key: 'secret123' } });
+    net.setHostConfig(lap.id, { wifi: { ssid: 'TPACKET', key: 'secret123' } });
     net.converge();
     expect(net.wirelessLinks()).toEqual([{ client: lap.id, ap: ap.id }]);
     expect(pingOk(net, lap.id, '192.168.0.1')).toBe(true);

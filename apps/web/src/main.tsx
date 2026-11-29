@@ -37,7 +37,7 @@ function AcademyMasthead({ me }: { me: Me }) {
   return (
     <header className="flex shrink-0 items-center gap-3 border-b border-line bg-panel px-6 py-3">
       <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden><circle cx="32" cy="32" r="18" fill="none" stroke="#3b82f6" strokeWidth="5" /><circle cx="32" cy="14" r="5" fill="#8b5cf6" /><circle cx="16" cy="42" r="5" fill="#8b5cf6" /><circle cx="48" cy="42" r="5" fill="#8b5cf6" /></svg>
-      <h1 className="text-[17px] font-semibold">TPacket <span className="text-accent">Academy</span></h1>
+      <h1 className="text-[17px] font-semibold">TPacket</h1>
       <div className="flex-1" />
       <button className="rounded px-2 py-1 hover:bg-panel2" onClick={() => set({ locale: locale === 'fr' ? 'en' : 'fr' })}>{locale === 'fr' ? 'EN' : 'FR'}</button>
       <button aria-label={t('view.theme')} className="rounded p-1.5 hover:bg-panel2" onClick={() => set({ theme: theme === 'dark' ? 'light' : 'dark' })}>{theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}</button>

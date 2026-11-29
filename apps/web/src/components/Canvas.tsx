@@ -1,5 +1,5 @@
 import * as CM from '@radix-ui/react-context-menu';
-import type { CableType, SimEvent } from '@netlab/engine';
+import type { CableType, SimEvent } from '@tpacket/engine';
 import {
   Background,
   BaseEdge,
@@ -312,7 +312,7 @@ export function Canvas({ project }: { project: string }) {
   };
 
   const onDrop = (ev: React.DragEvent) => {
-    const model = ev.dataTransfer.getData('application/x-netlab-model');
+    const model = ev.dataTransfer.getData('application/x-tpacket-model');
     if (!model) return;
     ev.preventDefault();
     const p = rf.screenToFlowPosition({ x: ev.clientX, y: ev.clientY });

@@ -61,10 +61,12 @@ class RedeemIn(BaseModel):
 
 
 def _check_project(v: dict[str, Any]) -> dict[str, Any]:
-    if v.get("format") != "netlab" or v.get("schemaVersion") != 1:
-        raise ValueError("not a netlab project (schemaVersion 1)")
+    # "netlab" is the format's former name, still accepted and normalized to "tpacket".
+    if v.get("format") not in ("tpacket", "netlab") or v.get("schemaVersion") != 1:
+        raise ValueError("not a tpacket project (schemaVersion 1)")
     if not isinstance(v.get("devices"), list) or not isinstance(v.get("links"), list):
         raise ValueError("invalid project structure")
+    v["format"] = "tpacket"
     return v
 
 

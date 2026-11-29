@@ -4,7 +4,7 @@ import { registerAndSignIn } from './auth';
 test('academy navigation exposes dashboard, courses, exercises, activities and profile', async ({ page }) => {
   await registerAndSignIn(page, 'academy');
   const nav = page.getByRole('navigation', { name: 'Navigation pédagogique' });
-  const masthead = page.getByRole('heading', { name: 'TPacket Academy' });
+  const masthead = page.getByRole('heading', { name: 'TPacket', exact: true });
   await expect(nav.getByRole('button', { name: 'Tableau de bord' })).toHaveAttribute('aria-current', 'page');
   await nav.getByRole('button', { name: 'Mes cours' }).click();
   await expect(masthead).toBeVisible();
@@ -50,7 +50,7 @@ test('opens an organization course and displays one lesson at a time', async ({ 
 async function drop(page: Page, model: string, x: number, y: number) {
   const dt = await page.evaluateHandle((m) => {
     const d = new DataTransfer();
-    d.setData('application/x-netlab-model', m);
+    d.setData('application/x-tpacket-model', m);
     return d;
   }, model);
   await page.dispatchEvent('.react-flow__pane', 'drop', { dataTransfer: dt, clientX: x, clientY: y });
@@ -148,7 +148,7 @@ test('teacher creates a class and an assignment; the student joins, submits and 
   await teacher.page.getByRole('button', { name: 'Rejoindre' }).click();
   await expect(teacher.page.getByRole('button', { name: 'Espace enseignant' })).toBeVisible();
   // Exercise published through the API (the wizard itself is covered by the engine grading tests).
-  const project = { format: 'netlab', schemaVersion: 1, name: 'LAN', devices: [{ id: 'd1', model: 'PC', name: 'PC0', x: 100, y: 100, powered: true, macBase: '000af3000001', modules: {}, host: { ipMode: 'static', ip: '', mask: '', gateway: '', dns: '', portUp: true } }], links: [], notes: [], zones: [], counters: { device: 1, link: 0, mac: 64, note: 0 } };
+  const project = { format: 'tpacket', schemaVersion: 1, name: 'LAN', devices: [{ id: 'd1', model: 'PC', name: 'PC0', x: 100, y: 100, powered: true, macBase: '000af3000001', modules: {}, host: { ipMode: 'static', ip: '', mask: '', gateway: '', dns: '', portUp: true } }], links: [], notes: [], zones: [], counters: { device: 1, link: 0, mac: 64, note: 0 } };
   const h = { 'x-csrf-token': await csrf(teacher) };
   const ex = await (await teacher.ctx.request.post(`${api}/orgs/${orgId}/exercises`, { data: { title: 'Adresser PC0' }, headers: h })).json();
   await teacher.ctx.request.post(`${api}/exercises/${ex.id}/versions`, { headers: h, data: { statement: 'Donnez à PC0 l’adresse 10.0.0.10/8.', initial_project: project, publish: true, rubric: { maxScore: 20, criteria: [{ id: 'ip', type: 'host_config', device: 'PC0', field: 'ip', expected: '10.0.0.10', points: 20 }] } } });

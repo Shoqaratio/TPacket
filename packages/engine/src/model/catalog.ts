@@ -122,7 +122,7 @@ export const MODELS: Record<string, ModelSpec> = {
     id: 'WirelessRouter-PT', label: 'Wireless Router-PT', kind: 'router', role: 'wireless-router', namePrefix: 'Wireless Router',
     ports: [ge('GigabitEthernet0/0'), ge('GigabitEthernet0/1'), wl('Wireless0'), con],
     bays: [],
-    defaultWireless: { ssid: 'Home', security: 'wpa2', key: 'netlabwifi' },
+    defaultWireless: { ssid: 'Home', security: 'wpa2', key: 'tpacketwifi' },
     defaultConfig: 'interface Wireless0\n no shutdown',
     ios: { version: '15.1(4)M4', image: 'TPACKET-HOME-ROUTER', platform: 'TPacket Wireless Router', memory: '131072K/16384K', flash: '65536K' },
   },

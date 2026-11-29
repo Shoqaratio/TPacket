@@ -2,7 +2,7 @@ import { defineConfig } from '@playwright/test';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-const db = join(tmpdir(), `netlab-e2e-${Date.now()}.db`).replaceAll('\\', '/');
+const db = join(tmpdir(), `tpacket-e2e-${Date.now()}.db`).replaceAll('\\', '/');
 const python = process.env.TPACKET_TEST_PYTHON ?? (process.platform === 'win32' ? '.venv\\Scripts\\python.exe' : '.venv/bin/python');
 
 export default defineConfig({
@@ -18,7 +18,7 @@ export default defineConfig({
     {
       command: `"${python}" -m alembic upgrade head && "${python}" -m app.cli create-admin admin@example.com --name Admin && "${python}" -m uvicorn app.main:app --port 8000`,
       cwd: '../api',
-      env: { NETLAB_DATABASE_URL: `sqlite:///${db}`, TPACKET_ADMIN_PASSWORD: 'correct horse battery' },
+      env: { TPACKET_DATABASE_URL: `sqlite:///${db}`, TPACKET_ADMIN_PASSWORD: 'correct horse battery' },
       url: 'http://localhost:8000/api/health',
       reuseExistingServer: false,
       timeout: 60_000,

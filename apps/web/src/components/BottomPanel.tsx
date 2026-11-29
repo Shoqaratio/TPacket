@@ -1,5 +1,5 @@
 import * as Dialog from '@radix-ui/react-dialog';
-import { ICMP_TYPES, ip6ToString, ipToString, macCisco, type SimEvent } from '@netlab/engine';
+import { ICMP_TYPES, ip6ToString, ipToString, macCisco, type SimEvent } from '@tpacket/engine';
 import { X } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useT } from '../i18n';

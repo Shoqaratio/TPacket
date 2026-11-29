@@ -1,4 +1,4 @@
-import { CABLE_TYPES, MODELS, type ModelSpec } from '@netlab/engine';
+import { CABLE_TYPES, MODELS, type ModelSpec } from '@tpacket/engine';
 import { useT } from '../i18n';
 import { useUi } from '../store';
 import { CABLE_STYLE, DeviceIcon } from './icons';
@@ -27,7 +27,7 @@ export function Library() {
                 key={m.id}
                 draggable
                 onDragStart={(e) => {
-                  e.dataTransfer.setData('application/x-netlab-model', m.id);
+                  e.dataTransfer.setData('application/x-tpacket-model', m.id);
                   e.dataTransfer.effectAllowed = 'copy';
                 }}
                 title={`${m.label} — ${t('lib.dragHint')}`}

@@ -121,4 +121,4 @@
 | --- | --- | --- |
 | Critères `dhcp_client`, `service_access`, `dns_resolution`, `ipv6_connectivity`, `route_exists` via RIP/OSPF | Implémentée | Évaluation déterministe côté moteur ; le serveur n'expose pas les critères cachés à l'élève |
 | TPacket Tutor déterministe | Implémentée | Diagnostic aller/retour, cinq niveaux d'indices FR/EN et suggestion de commande |
-| Tutor IA | Partielle | Désactivé sans configuration `NETLAB_AI_URL`; endpoint compatible OpenAI. Peut être interdit par devoir ; ne garantit pas la disponibilité du fournisseur configuré |
+| Tutor IA | Partielle | Désactivé sans configuration `TPACKET_AI_URL`; endpoint compatible OpenAI. Peut être interdit par devoir ; ne garantit pas la disponibilité du fournisseur configuré |

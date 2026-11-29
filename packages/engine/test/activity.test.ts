@@ -33,7 +33,7 @@ function sample(): Activity {
 describe('.netactivity', () => {
   it('round-trips through pack/unpack', () => {
     const files = packActivity(sample());
-    expect(Object.keys(files).sort()).toEqual(['activity.json', 'initial.netlab', 'rubric.json', 'solutions/reference.netlab']);
+    expect(Object.keys(files).sort()).toEqual(['activity.json', 'initial.tpacket', 'rubric.json', 'solutions/reference.tpacket']);
     const a = unpackActivity(files);
     expect(a.manifest.title).toBe('TP routage statique');
     expect(a.solutions.map((s) => s.name)).toEqual(['reference']);
@@ -43,6 +43,7 @@ describe('.netactivity', () => {
   it('a feasible activity passes the author check', () => {
     const c = checkActivity(sample());
     expect(c.problems).toEqual([]);
+    expect(c.warnings).toEqual([]);
     expect(c.ok).toBe(true);
     expect(c.solutionReports[0]!.report.score).toBe(10);
     expect(c.initialReport.score).toBeLessThan(10);
@@ -54,8 +55,9 @@ describe('.netactivity', () => {
     a.initial = structuredClone(twoRouters().net.serialize());
     const c = checkActivity(a);
     expect(c.ok).toBe(false);
-    expect(c.problems.join('\n')).toMatch(/already obtains full marks/);
+    expect(c.warnings.join('\n')).toMatch(/already obtains full marks/);
     expect(c.problems.join('\n')).toMatch(/Solution "broken" scores/);
+    expect(c.problems.join('\n')).not.toMatch(/already obtains/);
   });
 
   it('flags a missing solution', () => {
@@ -66,8 +68,8 @@ describe('.netactivity', () => {
 
   it('rejects unsafe or unexpected paths', () => {
     const files = packActivity(sample());
-    expect(() => unpackActivity({ ...files, '../evil.netlab': '{}' })).toThrow(/unsafe path/);
-    expect(() => unpackActivity({ ...files, 'solutions/../x.netlab': '{}' })).toThrow(/unsafe path/);
+    expect(() => unpackActivity({ ...files, '../evil.tpacket': '{}' })).toThrow(/unsafe path/);
+    expect(() => unpackActivity({ ...files, 'solutions/../x.tpacket': '{}' })).toThrow(/unsafe path/);
     expect(() => unpackActivity({ ...files, 'script.js': '' })).toThrow(/unexpected file/);
   });
 
@@ -76,7 +78,7 @@ describe('.netactivity', () => {
     expect(() => unpackActivity({ ...files, 'activity.json': '{"format":"netactivity","schemaVersion":2}' })).toThrow(/schemaVersion/);
     expect(() => unpackActivity({ ...files, 'activity.json': 'nope' })).toThrow(/not valid JSON/);
     expect(() => unpackActivity({ ...files, 'rubric.json': '{"maxScore":0,"criteria":[]}' })).toThrow(/rubric.json/);
-    expect(() => unpackActivity({ ...files, 'initial.netlab': '{"format":"netlab","schemaVersion":1,"devices":"x","links":[]}' })).toThrow(/initial.netlab/);
+    expect(() => unpackActivity({ ...files, 'initial.tpacket': '{"format":"tpacket","schemaVersion":1,"devices":"x","links":[]}' })).toThrow(/initial.tpacket/);
     const { 'rubric.json': _, ...noRubric } = files;
     expect(() => unpackActivity(noRubric)).toThrow(/missing rubric.json/);
   });

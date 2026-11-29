@@ -19,7 +19,7 @@ Prérequis : Node.js ≥ 20, Python 3.12.
 
 ```bash
 npm install                       # moteur + web
-npm run build -w @netlab/engine   # produit packages/engine/dist/grader.mjs (correcteur serveur)
+npm run build -w @tpacket/engine   # produit packages/engine/dist/grader.mjs (correcteur serveur)
 npm run dev                       # http://localhost:5173 — le simulateur fonctionne sans serveur
 
 # API (comptes, cloud, correction)
@@ -44,7 +44,7 @@ devoir existant à une salle. Les examens de la classe apparaissent dans la sall
 ouvrent le simulateur TPacket, avec sa sauvegarde et son correcteur habituels. **Retour au campus** revient
 au même endroit après sauvegarde locale.
 
-Docker Compose configure Redis pour les salons Campus. En développement, `NETLAB_CAMPUS_REDIS_URL`
+Docker Compose configure Redis pour les salons Campus. En développement, `TPACKET_CAMPUS_REDIS_URL`
 est facultative et le mode sans Redis utilise la mémoire d’une seule instance API. Appliquez la migration
 `0005` avec `alembic upgrade head`.
 
@@ -61,7 +61,7 @@ Les droits super-administrateur ne s'obtiennent jamais par l'inscription : utili
 
 > Build et lancement Docker vérifiés sur le serveur privé le 25 novembre. L'instance actuelle est
 > en HTTP sur le réseau local, sans TLS : ne pas l'exposer à Internet avant d'ajouter un terminateur
-> TLS et de configurer `NETLAB_COOKIE_SECURE=true`.
+> TLS et de configurer `TPACKET_COOKIE_SECURE=true`.
 
 Sur le dépôt GitHub, chaque push sur `main` est déployé après la réussite de CI. Le runner privé
 `tpacket-deploy` est installé sur l'hôte Docker (l'adresse du serveur est privée et n'est pas
@@ -74,7 +74,7 @@ En cas d'échec, la page reste affichée pour éviter de présenter un service i
 ## Tests
 
 ```bash
-npm test -w @netlab/engine                               # comportement réseau, CLI, correcteur
+npm test -w @tpacket/engine                               # comportement réseau, CLI, correcteur
 cd apps/api && .venv/bin/python -m pytest -q --timeout 60 # API, plateforme et collaboration
 cd apps/web && npx tsc --noEmit -p .                     # types web
 cd apps/web && npx playwright test                       # API temporaire + Vite + Chromium
@@ -95,7 +95,7 @@ docs              formats de fichiers
 
 Documentation : [ARCHITECTURE](ARCHITECTURE.md) · [ROADMAP](ROADMAP.md) · [PROGRESS](PROGRESS.md) ·
 [COMPATIBILITY](COMPATIBILITY.md) · [SECURITY](SECURITY.md) · [CONTRIBUTING](CONTRIBUTING.md) ·
-[CHANGELOG](CHANGELOG.md) · [Format .netlab](docs/FORMATS.md)
+[CHANGELOG](CHANGELOG.md) · [Format .tpacket](docs/FORMATS.md)
 
 « Cisco », « IOS », « Catalyst » et « Packet Tracer » sont des marques de Cisco Systems, Inc.,
 citées uniquement pour décrire la compatibilité. TPacket n'est ni affilié ni approuvé par Cisco.

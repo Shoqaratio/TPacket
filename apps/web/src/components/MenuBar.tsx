@@ -4,10 +4,10 @@ import { toPng, toSvg } from 'html-to-image';
 import { FastForward, Footprints, Hand, MousePointer2, Pause, Play, RotateCcw, Square, StickyNote, Trash2, Undo2, Redo2, Mail } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useT } from '../i18n';
-import { copySelectionToClipboard, createLocalProject, downloadFile, exportNetlab, importNetlabFile, pasteSelectionFromClipboard } from '../projects';
+import { copySelectionToClipboard, createLocalProject, downloadFile, exportTPacket, importTPacketFile, pasteSelectionFromClipboard } from '../projects';
 import { sim, useSim } from '../sim/client';
 import { useUi } from '../store';
-import { ENGINE_VERSION } from '@netlab/engine';
+import { ENGINE_VERSION } from '@tpacket/engine';
 import { ExerciseEditor } from './ExerciseEditor';
 
 async function exportImage(kind: 'png' | 'svg' | 'pdf', name: string, fit: () => void) {
@@ -68,7 +68,7 @@ export function MenuBar({ project }: { project: string }) {
       <Menu label={t('menu.file')}>
         <MI onSelect={() => void createLocalProject(t('file.new'))}>{t('file.new')}</MI>
         <MI onSelect={() => file.current?.click()}>{t('file.open')}</MI>
-        <MI onSelect={() => void exportNetlab(project)} kbd="Ctrl+S">{t('file.save')}</MI>
+        <MI onSelect={() => void exportTPacket(project)} kbd="Ctrl+S">{t('file.save')}</MI>
         <MI onSelect={() => { const n = prompt(t('file.rename'), name); if (n?.trim()) void sim.op(project, 'rename', n.trim()); }}>{t('file.rename')}</MI>
         <Sep />
         <MI onSelect={() => void exportImage('png', name, fit)}>{t('file.exportPng')}</MI>
@@ -110,9 +110,9 @@ export function MenuBar({ project }: { project: string }) {
         </MI>
       </Menu>
       {editor && <ExerciseEditor project={project} onClose={() => setEditor(false)} />}
-      <input ref={file} type="file" accept=".netlab,application/json" className="hidden" onChange={(e) => {
+      <input ref={file} type="file" accept=".tpacket,.netlab,application/json" className="hidden" onChange={(e) => {
         const f = e.target.files?.[0];
-        if (f) void importNetlabFile(f).catch(() => ui.toast(t('err.invalidFile'), 'error'));
+        if (f) void importTPacketFile(f).catch(() => ui.toast(t('err.invalidFile'), 'error'));
         e.target.value = '';
       }} />
     </nav>

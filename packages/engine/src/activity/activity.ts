@@ -6,9 +6,9 @@
  *
  * Layout:
  *   activity.json          manifest (title, statement, objectives, settings…)
- *   initial.netlab  starting topology given to students
+ *   initial.tpacket  starting topology given to students
  *   rubric.json     grading rubric (see grading/grader.ts)
- *   solutions/<name>.netlab  one or more reference solutions (must obtain full marks)
+ *   solutions/<name>.tpacket  one or more reference solutions (must obtain full marks)
  */
 import { grade, validateRubric, type GradeReport, type Rubric } from '../grading/grader';
 import { validateProject } from '../model/project';
@@ -51,8 +51,8 @@ export interface Activity {
 
 export type ActivityFiles = Record<string, string>;
 
-const SOLUTION_RE = /^solutions\/([A-Za-z0-9][A-Za-z0-9 _.-]{0,63})\.netlab$/;
-const FIXED = new Set(['activity.json', 'initial.netlab', 'rubric.json']);
+const SOLUTION_RE = /^solutions\/([A-Za-z0-9][A-Za-z0-9 _.-]{0,63})\.tpacket$/;
+const FIXED = new Set(['activity.json', 'initial.tpacket', 'rubric.json']);
 
 function fail(msg: string): never {
   throw new Error(`Invalid activity: ${msg}`);
@@ -115,9 +115,9 @@ export function unpackActivity(files: ActivityFiles): Activity {
   let initial: ProjectDoc;
   let rubric: Rubric;
   try {
-    initial = validateProject(parseJson(files, 'initial.netlab') as never);
+    initial = validateProject(parseJson(files, 'initial.tpacket') as never);
   } catch (e) {
-    fail(`initial.netlab: ${(e as Error).message}`);
+    fail(`initial.tpacket: ${(e as Error).message}`);
   }
   try {
     rubric = validateRubric(parseJson(files, 'rubric.json'));
@@ -147,12 +147,12 @@ export function unpackActivity(files: ActivityFiles): Activity {
 export function packActivity(activity: Activity): ActivityFiles {
   const files: ActivityFiles = {
     'activity.json': JSON.stringify(activity.manifest, null, 2),
-    'initial.netlab': JSON.stringify(activity.initial),
+    'initial.tpacket': JSON.stringify(activity.initial),
     'rubric.json': JSON.stringify(activity.rubric, null, 2),
   };
   const seen = new Set<string>();
   for (const s of activity.solutions) {
-    const path = `solutions/${s.name}.netlab`;
+    const path = `solutions/${s.name}.tpacket`;
     if (!SOLUTION_RE.test(path)) fail(`invalid solution name ${s.name}`);
     if (seen.has(path)) fail(`duplicate solution name ${s.name}`);
     seen.add(path);
@@ -165,8 +165,10 @@ export function packActivity(activity: Activity): ActivityFiles {
 
 export interface ActivityCheck {
   ok: boolean;
-  /** Human-readable problems (English). Empty when ok. */
+  /** Blocking, human-readable problems (English). Empty when ok. */
   problems: string[];
+  /** Non-blocking remarks (English), e.g. a starting topology that already has full marks. */
+  warnings: string[];
   initialReport: GradeReport;
   solutionReports: { name: string; report: GradeReport }[];
 }
@@ -174,14 +176,16 @@ export interface ActivityCheck {
 /**
  * Feasibility check for authors:
  * - at least one reference solution, and every solution obtains full marks;
- * - the starting topology is not already complete (otherwise the activity is trivial).
+ * - warning only: the starting topology already has full marks (allowed, e.g. "observe and explain"
+ *   activities, but usually a mistake).
  */
 export function checkActivity(activity: Activity): ActivityCheck {
   const problems: string[] = [];
+  const warnings: string[] = [];
   const { rubric } = activity;
   const initialReport = grade(structuredClone(activity.initial), rubric);
   if (initialReport.completed && initialReport.score >= rubric.maxScore) {
-    problems.push('The initial topology already obtains full marks.');
+    warnings.push('The initial topology already obtains full marks.');
   }
   if (!activity.solutions.length) problems.push('No reference solution provided.');
   const solutionReports = activity.solutions.map((s) => {
@@ -192,5 +196,5 @@ export function checkActivity(activity: Activity): ActivityCheck {
     }
     return { name: s.name, report };
   });
-  return { ok: problems.length === 0, problems, initialReport, solutionReports };
+  return { ok: problems.length === 0, problems, warnings, initialReport, solutionReports };
 }

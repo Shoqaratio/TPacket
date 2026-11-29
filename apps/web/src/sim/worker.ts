@@ -5,6 +5,10 @@
  */
 import {
   autoCable,
+  checkActivity,
+  packActivity,
+  unpackActivity,
+  type Activity,
   devicePorts,
   HostPrompt,
   diagnose,
@@ -22,7 +26,7 @@ import {
   type ProjectDoc,
   type SimEvent,
   validateProject,
-} from '@netlab/engine';
+} from '@tpacket/engine';
 import type { CliResult, DeviceView, OpName, PduView, ProjectView, Request, WorkerMessage } from './protocol';
 
 declare const self: DedicatedWorkerGlobalScope;
@@ -218,6 +222,10 @@ function handle(r: Request): unknown {
     projects.set(r.project, o);
     publish(r.project, o);
     return null;
+  }
+  if (r.method === 'checkActivity') {
+    // Re-validate: the worker never trusts structured data coming from the UI.
+    return checkActivity(unpackActivity(packActivity(r.activity as Activity)));
   }
   const o = projects.get(r.project);
   if (!o) throw new Error('project not open');

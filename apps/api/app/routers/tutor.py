@@ -1,6 +1,6 @@
 """Optional generative assistant behind TPacket Tutor.
 
-Disabled unless NETLAB_AI_URL is set (any OpenAI-compatible /chat/completions endpoint: a hosted
+Disabled unless TPACKET_AI_URL is set (any OpenAI-compatible /chat/completions endpoint: a hosted
 API, Ollama, vLLM…). The platform works fully without it: the deterministic diagnosis runs in the
 browser. When an assignment forbids the tutor, the request is refused server-side; during graded
 work the model is instructed never to give the full solution.

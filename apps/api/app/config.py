@@ -4,16 +4,16 @@ from pathlib import Path
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 # Repository root in a source checkout (apps/api/app/config.py). In the container the grader path
-# comes from NETLAB_GRADER_PATH, and the tree is shallower, so do not assume this depth exists.
+# comes from TPACKET_GRADER_PATH, and the tree is shallower, so do not assume this depth exists.
 _parents = Path(__file__).resolve().parents
 ROOT = _parents[3] if len(_parents) > 3 else _parents[-1]
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_prefix="NETLAB_", env_file=".env", extra="ignore")
+    model_config = SettingsConfigDict(env_prefix="TPACKET_", env_file=".env", extra="ignore")
 
     env: str = "development"
-    database_url: str = "sqlite:///./netlab-dev.db"
+    database_url: str = "sqlite:///./tpacket-dev.db"
     # Cookies must be Secure in production (served over HTTPS behind Nginx).
     cookie_secure: bool = False
     session_days: int = 14

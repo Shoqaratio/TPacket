@@ -1,4 +1,4 @@
-import { MODELS } from '@netlab/engine';
+import { MODELS } from '@tpacket/engine';
 import { useEffect, useState } from 'react';
 import { useT } from '../i18n';
 import { sim, useSim } from '../sim/client';

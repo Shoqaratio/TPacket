@@ -71,7 +71,7 @@ def run_grader(project: dict[str, Any], rubric: dict[str, Any], wait_s: float | 
 def _run(project: dict[str, Any], rubric: dict[str, Any]) -> GradeOutcome:
     s = get_settings()
     if not os.path.exists(s.grader_path):
-        return GradeOutcome(False, error="grader bundle missing: run `npm run build -w @netlab/engine`")
+        return GradeOutcome(False, error="grader bundle missing: run `npm run build -w @tpacket/engine`")
     payload = json.dumps({"project": project, "rubric": rubric}).encode()
     env = {"PATH": os.environ.get("PATH", "/usr/bin:/bin")}
     if sys.platform == "win32" and "SYSTEMROOT" in os.environ:

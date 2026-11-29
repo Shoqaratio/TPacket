@@ -10,8 +10,8 @@ récompenses personnelles et d’une bibliothèque communautaire modérée. Les 
 
 | Suite | Résultat | Commande |
 | --- | --- | --- |
-| Moteur (Vitest) | 88 tests réussis | `npm test -w @netlab/engine` |
-| Web (Vitest) | 9 tests réussis | `npm test -w @netlab/web` |
+| Moteur (Vitest) | 88 tests réussis | `npm test -w @tpacket/engine` |
+| Web (Vitest) | 9 tests réussis | `npm test -w @tpacket/web` |
 | API (Pytest) | 37 tests réussis avec Redis local | `cd apps/api && .venv/bin/python -m pytest -q --timeout 65` |
 | Bout en bout (Playwright, Chromium, 1366×768, fr-FR) | 14/14 tests réussis | `cd apps/web && npx playwright test` |
 | Typechecks engine + web | OK | `npm run typecheck` |
@@ -34,7 +34,7 @@ multi-instance Pytest utilise `TPACKET_TEST_CAMPUS_REDIS_URL` pour joindre le Re
 - Hôtes : configuration IPv4 statique ou DHCP, IPv6 statique/SLAAC/DHCPv6 et Wi-Fi. Points d'accès configurables ;
   les serveurs proposent DHCP, DNS, TFTP, HTTP(S), FTP, SMTP/POP3 et NTP simulés. Le navigateur intégré est sandboxé.
 - Moteur dans un Web Worker ; sauvegarde automatique IndexedDB ; synchronisation cloud avec
-  détection de conflit ; import/export `.netlab`.
+  détection de conflit ; import/export `.tpacket`.
 - Modes Temps réel (avance rapide +30 s) et Simulation (PDU complexes ICMP/TCP/UDP, pas à pas,
   lecture, vitesse, animation, filtres, inspection OSI, cause de rejet et export PCAP Ethernet).
 - Équipements phase 2 : téléphone IP et IoT configurables comme hôtes, modem et cloud comme ponts,
@@ -95,7 +95,7 @@ Voir `ROADMAP.md` pour le plan détaillé. Principaux manques :
 - La migration PostgreSQL `0005` est incluse dans la vérification CI. Elle reste à vérifier sur
   l’instance d’établissement.
 - Le serveur est actuellement servi en HTTP sur le réseau local, sans TLS. Ne pas l'exposer à
-  Internet avant d'ajouter un terminateur TLS et de configurer `NETLAB_COOKIE_SECURE=true`.
+  Internet avant d'ajouter un terminateur TLS et de configurer `TPACKET_COOKIE_SECURE=true`.
 - Limitation de débit en mémoire de processus (une seule instance d'API) ; Redis prévu.
 - RIP et OSPFv2/v3 représentent l'état convergé calculé : pas de paquets de routage ni de délai de
   convergence simulé. OSPFv3 ne prend en charge qu'un processus par routeur. DHCPv6 attribue un

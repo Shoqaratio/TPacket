@@ -236,9 +236,9 @@ describe('persistence', () => {
   });
 
   it('validateProject rejects malformed or oversized documents', () => {
-    expect(() => validateProject({ format: 'netlab', schemaVersion: 1, devices: 'x', links: [] })).toThrow();
-    expect(() => validateProject({ format: 'netlab', schemaVersion: 1, devices: [{ id: 'd1', model: 'EvilBox', name: 'x', x: 0, y: 0, macBase: '000af3000001' }], links: [] })).toThrow(/Unknown model/);
-    expect(() => validateProject({ format: 'netlab', schemaVersion: 1, devices: [], links: [{ id: 'l1', cable: 'straight', a: { device: 'd9', port: 'x' }, b: { device: 'd8', port: 'y' } }] })).toThrow();
+    expect(() => validateProject({ format: 'tpacket', schemaVersion: 1, devices: 'x', links: [] })).toThrow();
+    expect(() => validateProject({ format: 'tpacket', schemaVersion: 1, devices: [{ id: 'd1', model: 'EvilBox', name: 'x', x: 0, y: 0, macBase: '000af3000001' }], links: [] })).toThrow(/Unknown model/);
+    expect(() => validateProject({ format: 'tpacket', schemaVersion: 1, devices: [], links: [{ id: 'l1', cable: 'straight', a: { device: 'd9', port: 'x' }, b: { device: 'd8', port: 'y' } }] })).toThrow();
   });
 
   it('invalid lines in a stored configuration are reported, not silently dropped', () => {

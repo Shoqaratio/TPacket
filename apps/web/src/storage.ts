@@ -11,7 +11,7 @@ export interface StoredProject {
   assignmentId?: string;
 }
 
-const DB = 'netlab';
+const DB = 'netlab'; // ancien nom conservé : le changer ferait disparaître les projets locaux existants
 const STORE = 'projects';
 
 function openDb(): Promise<IDBDatabase> {

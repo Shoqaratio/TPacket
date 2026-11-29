@@ -1,5 +1,5 @@
 /**
- * Persisted project document (`.netlab` format, see docs/FORMATS.md).
+ * Persisted project document (`.tpacket` format, see docs/FORMATS.md).
  *
  * Network-device configuration is persisted as IOS configuration TEXT (running + startup),
  * not as a JSON structure: the CLI interpreter is the single authority on configuration
@@ -125,7 +125,7 @@ export interface ZoneDoc {
 }
 
 export interface ProjectDoc {
-  format: 'netlab';
+  format: 'tpacket';
   schemaVersion: 1;
   name: string;
   devices: DeviceDoc[];

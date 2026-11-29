@@ -4,7 +4,7 @@ WORKDIR /src
 COPY package.json package-lock.json ./
 COPY packages/engine/package.json packages/engine/
 COPY apps/web/package.json apps/web/
-RUN npm ci --workspace @netlab/engine --include-workspace-root=false
+RUN npm ci --workspace @tpacket/engine --include-workspace-root=false
 COPY packages/engine packages/engine
 COPY tsconfig.base.json ./
 RUN cd packages/engine && node build-grader.mjs
@@ -16,11 +16,11 @@ COPY apps/api/requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY apps/api/ .
 COPY --from=engine /src/packages/engine/dist/grader.mjs /app/grader/grader.mjs
-ENV NETLAB_GRADER_PATH=/app/grader/grader.mjs \
-    NETLAB_NODE_BIN=/usr/local/bin/node \
+ENV TPACKET_GRADER_PATH=/app/grader/grader.mjs \
+    TPACKET_NODE_BIN=/usr/local/bin/node \
     PYTHONDONTWRITEBYTECODE=1
-RUN useradd --system --uid 10001 netlab
-USER netlab
+RUN useradd --system --uid 10001 tpacket
+USER tpacket
 EXPOSE 8000
 # '*' is acceptable only because the API sits on the internal backend network (reachable from the web
 # container only) and the gateway rewrites X-Forwarded-For. Never publish this port directly.

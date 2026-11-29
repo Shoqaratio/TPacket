@@ -1,4 +1,4 @@
-import type { Frame, Ipv4Pkt, Ipv6Pkt, SimEvent } from '@netlab/engine';
+import type { Frame, Ipv4Pkt, Ipv6Pkt, SimEvent } from '@tpacket/engine';
 
 const u16 = (v: number) => [(v >>> 8) & 0xff, v & 0xff];
 const u32 = (v: number) => [(v >>> 24) & 0xff, (v >>> 16) & 0xff, (v >>> 8) & 0xff, v & 0xff];

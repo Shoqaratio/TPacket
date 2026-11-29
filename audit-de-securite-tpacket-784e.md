@@ -1,4 +1,4 @@
-# NetLab Academy — audit de sécurité du dépôt
+# TPacket — audit de sécurité du dépôt
 
 **Décision recommandée : différer l’ouverture à Internet.** Vérifier d’abord le trajet HTTPS réel et corriger deux risques de disponibilité : les journaux de collaboration conservés en mémoire et l’absence de budget global sur l’authentification. Si l’instance est déjà exposée, la vérification du transport passe en premier. Aucun incident ni accès illicite n’a été constaté par cet audit ; les impacts ci-dessous sont déduits du code, pas reproduits sur un serveur.
 

@@ -18,7 +18,7 @@
 
 ## Vérifications avant une demande de fusion
 ```bash
-npm run typecheck && npm test -w @netlab/engine
+npm run typecheck && npm test -w @tpacket/engine
 cd apps/api && .venv/bin/python -m pytest
 cd apps/web && npx playwright test
 ```

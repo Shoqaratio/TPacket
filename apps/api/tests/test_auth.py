@@ -47,10 +47,10 @@ def test_wrong_password_and_brute_force_lockout():
 
 def test_csrf_required_for_state_changes():
     c = make_user("csrf@example.com")
-    r = c.post("/api/projects", json={"name": "p", "data": {"format": "netlab", "schemaVersion": 1, "devices": [], "links": []}},
+    r = c.post("/api/projects", json={"name": "p", "data": {"format": "tpacket", "schemaVersion": 1, "devices": [], "links": []}},
                headers={"x-csrf-token": "forged"})
     assert r.status_code == 403
-    assert c.post("/api/projects", json={"name": "p", "data": {"format": "netlab", "schemaVersion": 1, "devices": [], "links": []}}).status_code == 201
+    assert c.post("/api/projects", json={"name": "p", "data": {"format": "tpacket", "schemaVersion": 1, "devices": [], "links": []}}).status_code == 201
 
 
 def test_register_never_grants_superadmin():

@@ -1,5 +1,5 @@
 /** Original TPacket device pictograms (not derived from Cisco artwork). */
-import type { DeviceKind } from '@netlab/engine';
+import type { DeviceKind } from '@tpacket/engine';
 
 interface P {
   kind: DeviceKind;

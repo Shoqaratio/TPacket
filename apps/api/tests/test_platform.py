@@ -9,7 +9,7 @@ import pytest
 from .conftest import join, make_user, new_org
 
 ENGINE = Path(__file__).resolve().parents[3] / "packages" / "engine"
-EMPTY = {"format": "netlab", "schemaVersion": 1, "name": "x", "devices": [], "links": []}
+EMPTY = {"format": "tpacket", "schemaVersion": 1, "name": "x", "devices": [], "links": []}
 
 
 def test_project_crud_and_optimistic_concurrency():

@@ -2,7 +2,7 @@ import { FolderOpen, Moon, Plus, Sun, Trash2, Upload } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { api, ApiError, type Me } from '../api';
 import { useT } from '../i18n';
-import { createLocalProject, importNetlabFile, openProject, pullCloud } from '../projects';
+import { createLocalProject, importTPacketFile, openProject, pullCloud } from '../projects';
 import { storage, type StoredProject } from '../storage';
 import { useUi } from '../store';
 
@@ -92,7 +92,7 @@ export function Home() {
       <main className="nl-scroll grid h-full overflow-auto bg-bg p-6">
         <section className="m-auto w-full max-w-md rounded-lg border border-line bg-panel p-6 shadow-lg">
           <header className="mb-5 flex items-center gap-3">
-            <h1 className="text-[17px] font-semibold">TPacket <span className="text-accent">Academy</span></h1>
+            <h1 className="text-[17px] font-semibold">TPacket</h1>
             <div className="flex-1" />
             <button className="rounded px-2 py-1 hover:bg-panel2" onClick={() => ui.set({ locale: ui.locale === 'fr' ? 'en' : 'fr' })}>{ui.locale === 'fr' ? 'EN' : 'FR'}</button>
             <button aria-label={t('view.theme')} className="rounded p-1.5 hover:bg-panel2" onClick={() => ui.set({ theme: ui.theme === 'dark' ? 'light' : 'dark' })}>{ui.theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}</button>
@@ -160,9 +160,9 @@ export function Home() {
           </div>
         </aside>
       </div>
-      <input ref={file} type="file" accept=".netlab,application/json" className="hidden" onChange={(e) => {
+      <input ref={file} type="file" accept=".tpacket,.netlab,application/json" className="hidden" onChange={(e) => {
         const f = e.target.files?.[0];
-        if (f) void importNetlabFile(f).catch(() => ui.toast(t('err.invalidFile'), 'error'));
+        if (f) void importTPacketFile(f).catch(() => ui.toast(t('err.invalidFile'), 'error'));
         e.target.value = '';
       }} />
     </div>

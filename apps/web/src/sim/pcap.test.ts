@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { SimEvent } from '@netlab/engine';
+import type { SimEvent } from '@tpacket/engine';
 import { encodePcap } from './pcap';
 
 describe('PCAP export', () => {

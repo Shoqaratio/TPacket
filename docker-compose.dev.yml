@@ -9,9 +9,9 @@ services:
     command: sh -c "pip install -q -r requirements-dev.txt && alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
     read_only: false
     environment:
-      NETLAB_ENV: development
-      NETLAB_COOKIE_SECURE: "false"
-      NETLAB_GRADER_PATH: /engine/dist/grader.mjs
+      TPACKET_ENV: development
+      TPACKET_COOKIE_SECURE: "false"
+      TPACKET_GRADER_PATH: /engine/dist/grader.mjs
     volumes:
       - ./apps/api:/app
       - ./packages/engine:/engine

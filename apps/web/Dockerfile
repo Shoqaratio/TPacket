@@ -4,10 +4,10 @@ WORKDIR /src
 COPY package.json package-lock.json tsconfig.base.json ./
 COPY packages/engine/package.json packages/engine/
 COPY apps/web/package.json apps/web/
-RUN npm ci --workspace @netlab/web --workspace @netlab/engine --include-workspace-root=false
+RUN npm ci --workspace @tpacket/web --workspace @tpacket/engine --include-workspace-root=false
 COPY packages/engine packages/engine
 COPY apps/web apps/web
-RUN npm run build -w @netlab/web
+RUN npm run build -w @tpacket/web
 
 FROM nginx:1.27-alpine
 COPY infra/nginx.conf /etc/nginx/conf.d/default.conf

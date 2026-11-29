@@ -1,4 +1,4 @@
-import type { Diagnosis } from '@netlab/engine';
+import type { Diagnosis } from '@tpacket/engine';
 import { useEffect, useState } from 'react';
 import { api } from '../api';
 import { useT } from '../i18n';

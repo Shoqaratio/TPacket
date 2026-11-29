@@ -3,7 +3,7 @@ import { expect, type Page, test } from '@playwright/test';
 async function drop(page: Page, model: string, x: number, y: number) {
   const dt = await page.evaluateHandle((m) => {
     const d = new DataTransfer();
-    d.setData('application/x-netlab-model', m);
+    d.setData('application/x-tpacket-model', m);
     return d;
   }, model);
   await page.dispatchEvent('.react-flow__pane', 'drop', { dataTransfer: dt, clientX: x, clientY: y });

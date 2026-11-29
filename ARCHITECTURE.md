@@ -7,7 +7,7 @@
 │  apps/web (React 19, TypeScript strict, Vite, Tailwind, Zustand)    │
 │   ├─ UI : éditeur React Flow, panneaux, xterm.js, fenêtres d'équip. │
 │   ├─ IndexedDB : sauvegarde locale prioritaire (hors ligne, PWA)    │
-│   └─ Web Worker ──► @netlab/engine  (simulation déterministe)       │
+│   └─ Web Worker ──► @tpacket/engine  (simulation déterministe)       │
 └───────────────┬─────────────────────────────────────────────────────┘
                 │ HTTPS /api (cookie de session + jeton CSRF)
 ┌───────────────▼──────────── Serveur ───────────────────────────────┐

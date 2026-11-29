@@ -1,4 +1,4 @@
-# Format de projet `.netlab` (schemaVersion 1)
+# Format de projet `.tpacket` (schemaVersion 1)
 
 Fichier JSON UTF-8. Validé à l'ouverture par `validateProject` (types, tailles, modèles et ports
 existants, câbles compatibles). Limites : 500 équipements, 2 000 liens, 64 Kio de configuration par
@@ -6,7 +6,7 @@ existants, câbles compatibles). Limites : 500 équipements, 2 000 liens, 64 Kio
 
 ```jsonc
 {
-  "format": "netlab",
+  "format": "tpacket",
   "schemaVersion": 1,
   "name": "TP routage statique",
   "devices": [
@@ -37,11 +37,51 @@ existants, câbles compatibles). Limites : 500 équipements, 2 000 liens, 64 Kio
 }
 ```
 
+## Format d'activité `.netactivity` (schemaVersion 1)
+
+Archive ZIP contenant uniquement les fichiers suivants (tout autre chemin est refusé ; les entrées
+`__MACOSX/`, `.DS_Store` et `Thumbs.db` sont ignorées) :
+
+| Fichier | Contenu |
+| --- | --- |
+| `activity.json` | manifeste (voir ci-dessous) |
+| `initial.tpacket` | topologie de départ donnée à l'élève (format `.tpacket` ci-dessus) |
+| `rubric.json` | barème, format `Rubric` de `packages/engine/src/grading/grader.ts` |
+| `solutions/<nom>.tpacket` | 0 à 10 solutions de référence (`<nom>` : lettres, chiffres, espace, `_ . -`) |
+
+```jsonc
+{
+  "format": "netactivity",
+  "schemaVersion": 1,
+  "title": "TP routage statique",          // obligatoire, 200 caractères max
+  "statement": "Contexte…\nObjectifs…",     // énoncé (Markdown), 20 000 caractères max
+  "kind": "exercise",  // "exercise" | "incident" (facultatif)
+  "locale": "fr",      // facultatif
+  "objectives": ["Configurer une route statique"],
+  "settings": { "tutor": false, "timeLimitMinutes": 55, "maxAttempts": 3 },
+  "skillMap": { "route": "static-routing" } // id de critère → id de compétence
+}
+```
+
+Limites : 32 fichiers, 4 Mio par fichier, 20 Mio pour l'archive. Les tailles annoncées par le ZIP sont
+contrôlées avant décompression, puis les tailles réelles après.
+
+API (moteur, sans dépendance — il manipule une table `{ chemin: texte }`) :
+- `unpackActivity(files)` valide et charge une activité ; `packActivity(activity)` produit la table de
+  fichiers (et la revalide).
+- `checkActivity(activity)` : **bloquant** s'il n'y a aucune solution ou si une solution n'obtient pas la
+  note maximale avec tous les critères obligatoires ; **avertissement** si la topologie de départ a déjà
+  la note maximale.
+
+Côté web, `apps/web/src/activityFile.ts` fait le ZIP (fflate). L'assistant de création d'exercice permet
+d'exporter et d'importer des `.netactivity` ; à l'import, la topologie de départ et les solutions sont
+ajoutées aux projets locaux.
+
 ## Évolutions prévues
 - **schemaVersion 2** : archive ZIP (`project.json` + `resources/`) pour embarquer images et pages HTML
   des serveurs ; un convertisseur v1 → v2 sera fourni.
-- **`.netactivity`** : archive contenant `activity.json` (énoncé, objectifs, paramètres), `initial.netlab`,
-  `solutions/*.netlab` et `rubric.json` (format `Rubric` de `packages/engine/src/grading/grader.ts`).
+- **`.netactivity`** : les champs `objectives` et `settings` sont lus et conservés, mais pas encore
+  appliqués ni modifiables dans l'interface.
 - `.pkt` / `.pka` : formats propriétaires chiffrés, non pris en charge. Un assistant de migration pourra
   reconstruire une topologie à partir des configurations texte exportées depuis Packet Tracer
   (déjà possible équipement par équipement : Config › Importer une configuration).

@@ -23,7 +23,7 @@ export const LIMITS = {
 
 export function createProject(name = 'Untitled'): ProjectDoc {
   return {
-    format: 'netlab',
+    format: 'tpacket',
     schemaVersion: 1,
     name,
     devices: [],
@@ -225,7 +225,8 @@ const id = (v: Json, field: string): string => {
 };
 
 export function validateProject(input: Json): ProjectDoc {
-  if (!isObj(input) || input.format !== 'netlab' || input.schemaVersion !== 1) throw new ModelError('invalid', 'Not a TPacket project (schemaVersion 1)');
+  // 'netlab' : ancien nom du format, encore accepté en lecture (le projet ressort en 'tpacket').
+  if (!isObj(input) || (input.format !== 'tpacket' && input.format !== 'netlab') || input.schemaVersion !== 1) throw new ModelError('invalid', 'Not a TPacket project (schemaVersion 1)');
   const devices = input.devices;
   const links = input.links;
   if (!Array.isArray(devices) || devices.length > LIMITS.devices) throw new ModelError('invalid', 'Invalid devices');

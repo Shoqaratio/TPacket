@@ -26,12 +26,12 @@ describe('phase 2 equipment', () => {
     cli(net, router.id, ['enable', 'conf t', 'int g0/0', 'ip address 192.168.10.1 255.255.255.0', 'no shut', 'end']);
     net.setHostConfig(laptop.id, {
       ip: '192.168.10.10', mask: '255.255.255.0', gateway: '192.168.10.1',
-      wifi: { ssid: 'Home', key: 'netlabwifi' },
+      wifi: { ssid: 'Home', key: 'tpacketwifi' },
     });
 
     expect(net.association(net.dev(laptop.id))?.doc.id).toBe(router.id);
     expect(pingOk(net, laptop.id, '192.168.10.1')).toBe(true);
-    expect(net.dev(router.id).doc.wireless).toEqual({ ssid: 'Home', security: 'wpa2', key: 'netlabwifi' });
+    expect(net.dev(router.id).doc.wireless).toEqual({ ssid: 'Home', security: 'wpa2', key: 'tpacketwifi' });
   });
 
   it('uses the existing IOS ACL engine as a routed firewall', () => {

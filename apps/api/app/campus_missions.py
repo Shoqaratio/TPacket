@@ -14,7 +14,7 @@ def lan(addresses, ipv6=None):
                                       ipMode="static", ipv6Mode="static", gateway="", dns="", portUp=True)))
         links.append(dict(id=f"l{index}", cable="straight", a=dict(device=device_id, port="FastEthernet0"),
                           b=dict(device="d1", port=f"FastEthernet0/{index}")))
-    return dict(format="netlab", schemaVersion=1, name="TPacket Campus", devices=devices, links=links,
+    return dict(format="tpacket", schemaVersion=1, name="TPacket Campus", devices=devices, links=links,
                 counters=dict(device=20, link=len(links), mac=512, note=0))
 
 

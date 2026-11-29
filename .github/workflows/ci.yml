@@ -12,10 +12,10 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm run typecheck
-      - run: npm test -w @netlab/engine
-      - run: npm test -w @netlab/web
-      - run: npm run build -w @netlab/engine
-      - run: npm run build -w @netlab/web
+      - run: npm test -w @tpacket/engine
+      - run: npm test -w @tpacket/web
+      - run: npm run build -w @tpacket/engine
+      - run: npm run build -w @tpacket/web
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: python -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
@@ -37,7 +37,7 @@ jobs:
         options: --health-cmd "redis-cli ping" --health-interval 5s --health-retries 10
       postgres:
         image: postgres:17-alpine
-        env: { POSTGRES_PASSWORD: ci, POSTGRES_DB: netlab }
+        env: { POSTGRES_PASSWORD: ci, POSTGRES_DB: tpacket }
         ports: ["5432:5432"]
         options: --health-cmd pg_isready --health-interval 5s --health-retries 10
     steps:
@@ -46,11 +46,11 @@ jobs:
         with: { node-version: 22, cache: npm }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: npm ci && npm run build -w @netlab/engine
+      - run: npm ci && npm run build -w @tpacket/engine
       - run: pip install -r apps/api/requirements-dev.txt
       - name: Migrations on PostgreSQL (up, down, up)
         working-directory: apps/api
-        env: { NETLAB_DATABASE_URL: "postgresql+psycopg://postgres:ci@localhost:5432/netlab" }
+        env: { TPACKET_DATABASE_URL: "postgresql+psycopg://postgres:ci@localhost:5432/tpacket" }
         run: alembic upgrade head && alembic downgrade base && alembic upgrade head
       - run: python -m pytest -q
         working-directory: apps/api

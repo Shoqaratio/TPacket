@@ -4,7 +4,7 @@ set -Eeuo pipefail
 readonly app_dir=/opt/tpacket-app
 readonly stage_dir=/opt/tpacket-app-stage
 readonly maintenance_dir=/opt/tpacket-maintenance
-readonly env_file=/opt/netlab/.env
+readonly env_file=/opt/tpacket/.env
 readonly flag_file="$maintenance_dir/maintenance.flag"
 readonly progress_file="$maintenance_dir/progress.json"
 progress=0
@@ -47,7 +47,7 @@ export TPACKET_MAINTENANCE_DIR="$maintenance_dir"
 export TPACKET_ENV_FILE="$env_file"
 compose() {
   docker compose \
-    --project-name netlab \
+    --project-name tpacket \
     --project-directory "$app_dir" \
     --env-file "$env_file" \
     --file "$app_dir/docker-compose.yml" \
